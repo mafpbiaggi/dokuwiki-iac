@@ -2,6 +2,11 @@
   
   Todas as alterações relevantes deste projeto serão documentadas neste arquivo. O formato baseia-se no [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e este projeto segue o [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   
+  ## [1.10.1] - 2026-12-24
+  
+  ### Corrigido
+  - Testes: Mensagem duplicada para instância pronta
+
   ## [1.10.0] - 2026-12-24
 
   ### Adicionado
