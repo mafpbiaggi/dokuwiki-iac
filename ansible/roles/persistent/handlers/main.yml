@@ -71,6 +71,39 @@
   register: persistent_perm_data
   changed_when: persistent_perm_data.rc != 0
 
+- name: Copy persistent volume content (plugins/)
+  ansible.builtin.command:
+    cmd: "docker cp -q {{ ansible_facts.user_dir }}/{{ persistent_dir }}/plugins/. {{ container_name }}:{{ container_data_dir }}"
+  become: true
+  register: persistent_copy_plugins
+  changed_when: persistent_copy_plugins.rc != 0
+
+- name: Check path for volume plugins/
+  community.docker.docker_volume_info:
+    name: "{{ volume_plugins_name }}"
+  become: true
+  register: persistent_vol_plugins_result
+
+- name: Fix ownership for files and directories (plugins/)
+  ansible.builtin.file:
+    path: "{{ persistent_vol_plugins_result.volume.Mountpoint }}"
+    state: directory
+    recurse: true
+    owner: 33
+    group: 33
+  become: true
+  when: persistent_vol_plugins_result.exists
+
+- name: Fix permissions on plugins/
+  ansible.builtin.shell:
+    cmd: |
+      find {{ persistent_vol_plugins_result.volume.Mountpoint }} -type f -exec chmod 660 '{}' \;
+      find {{ persistent_vol_plugins_result.volume.Mountpoint }} -type d -exec chmod 770 '{}' \;
+  become: true
+  when: persistent_vol_plugins_result.exists
+  register: persistent_perm_plugins
+  changed_when: persistent_perm_plugins.rc != 0
+
 - name: Check if custom logo exists
   ansible.builtin.stat:
     path: "{{ ansible_facts.user_dir }}/{{ persistent_dir }}/logo.png"
