@@ -22,6 +22,10 @@
     - Check path for volume data/
     - Fix ownership for files and directories (data/)
     - Fix permissions on data/
+    - Copy persistent volume content (plugins/)
+    - Check path for volume plugins/
+    - Fix ownership for files and directories (plugins/)
+    - Fix permissions on plugins/
     - Check if custom logo exists
     - Copy persistent volume content (logo)
     - Check path for volume images/
