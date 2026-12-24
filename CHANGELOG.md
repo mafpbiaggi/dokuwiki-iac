@@ -234,3 +234,4 @@
   [1.8.2]: https://github.com/mafpbiaggi/dokuwiki-iac/releases/tag/1.8.2
   [1.9.0]: https://github.com/mafpbiaggi/dokuwiki-iac/releases/tag/1.9.0
   [1.9.1]: https://github.com/mafpbiaggi/dokuwiki-iac/releases/tag/1.9.1
+  [1.10.1]: https://github.com/mafpbiaggi/dokuwiki-iac/releases/tag/1.10.1
